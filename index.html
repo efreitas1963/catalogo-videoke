@@ -13,39 +13,55 @@
 <style>
 /* Layout: songbook do videokê — barra de busca fixa no topo, lista de uma coluna com o código grande à esquerda, como no catálogo impresso. */
 :root{
-  --bg:#f5f4fa; --surface:#ffffff; --ink:#1d1a2e; --muted:#5f5a78; --line:#e3e0ee;
-  --accent:#b3135c; --accent-soft:#fbe6ef; --code:#2b2370;
+  --bg:#fff7fb; --surface:#ffffff; --ink:#1d1a2e; --muted:#5f5a78; --line:#f1dbe7;
+  --accent:#d6186e; --accent-soft:#ffe3f0; --code:#5a1fb8; --code-bg:#efe6ff;
+  --hero-a:#d6186e; --hero-b:#ff7a1a; --hero-ink:#ffffff; --chip-on:#5a1fb8;
+  --tag2:#0f8f7e; --tag2-soft:#dcf6f1;
   --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body:"Inter", "Segoe UI", system-ui, sans-serif;
   --mono:"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#14121f; --surface:#1d1a2c; --ink:#efedf7; --muted:#a6a1c0; --line:#2f2b45;
-  --accent:#ff6fa8; --accent-soft:#3a1f33; --code:#c9c2ff; color-scheme:dark }}
+  --bg:#160f22; --surface:#22182f; --ink:#f4effa; --muted:#b5a9c9; --line:#3a2b4d;
+  --accent:#ff5fa2; --accent-soft:#45203a; --code:#d9c8ff; --code-bg:#33235a;
+  --hero-a:#a3104f; --hero-b:#d9560a; --hero-ink:#ffffff; --chip-on:#8b5cf6;
+  --tag2:#3fd6bf; --tag2-soft:#123a36; color-scheme:dark }}
 :root[data-theme="dark"]{
-  --bg:#14121f; --surface:#1d1a2c; --ink:#efedf7; --muted:#a6a1c0; --line:#2f2b45;
-  --accent:#ff6fa8; --accent-soft:#3a1f33; --code:#c9c2ff; color-scheme:dark }
+  --bg:#160f22; --surface:#22182f; --ink:#f4effa; --muted:#b5a9c9; --line:#3a2b4d;
+  --accent:#ff5fa2; --accent-soft:#45203a; --code:#d9c8ff; --code-bg:#33235a;
+  --hero-a:#a3104f; --hero-b:#d9560a; --hero-ink:#ffffff; --chip-on:#8b5cf6;
+  --tag2:#3fd6bf; --tag2-soft:#123a36; color-scheme:dark }
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{padding-block:28px 8px}
+.hero{background:linear-gradient(120deg,var(--hero-a),var(--hero-b));color:var(--hero-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+header{padding-block:28px 22px}
+.hero .sub{color:rgba(255,255,255,.88)}
+.hero .sub b{color:#fff}
+.hero .toast{background:rgba(255,255,255,.95);color:#1d1a2e}
+.hero .addbtn{background:#fff;color:var(--hero-a)}
+.hero .addform{color:var(--ink)}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,42px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
 .sub{color:var(--muted);margin:8px 0 0;max-width:60ch}
-.sub b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sub b{font-variant-numeric:tabular-nums}
 
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px 10px;border-bottom:1px solid var(--line)}
 .search{position:relative}
-.search input{width:100%;font:500 17px var(--body);color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:14px 44px 14px 46px;outline:none}
+.search input{width:100%;font:500 17px var(--body);color:var(--ink);background:var(--surface);border:2px solid var(--accent-soft);border-radius:12px;padding:14px 44px 14px 46px;outline:none}
 .search input:focus{border-color:var(--accent)}
-.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:2}
 .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);font-size:22px;width:36px;height:36px;border-radius:8px;cursor:pointer}
 .clear:hover,.clear:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
-.tools .lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.tools .lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-right:2px}
 .chip{font:600 13px var(--body);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:hover{border-color:var(--chip-on)}
+.chip[aria-pressed="true"]{background:var(--chip-on);color:#fff;border-color:var(--chip-on)}
+.lock{display:inline-grid;place-items:center;width:34px;height:32px;padding:0;border-radius:999px}
+.lock svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.lock.on{background:var(--tag2);border-color:var(--tag2);color:#fff}
 .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .count{margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .artist-filter{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}
@@ -53,8 +69,8 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,42px);lin
 .artist-filter button{border:0;background:transparent;color:inherit;font-size:16px;cursor:pointer;width:24px;height:24px;border-radius:50%}
 
 ol{list-style:none;margin:0;padding:0}
-li.song{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
-.code{font-family:var(--mono);font-weight:700;font-size:22px;color:var(--code);font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:4.2ch}
+li.song{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.code{font-family:var(--mono);font-weight:700;font-size:20px;color:var(--code);background:var(--code-bg);border-radius:9px;padding:3px 9px;font-variant-numeric:tabular-nums;letter-spacing:.02em;text-align:center;min-width:5.2ch}
 .info{min-width:0}
 .title{font-weight:600;font-size:16px;overflow-wrap:anywhere}
 .meta{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
@@ -67,7 +83,7 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
 .more:hover{border-color:var(--accent)}
 .empty,.loading{padding:40px 0;color:var(--muted);text-align:center}
 footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
-@media (max-width:480px){ .code{font-size:19px} .count{margin-left:0;width:100%} }
+@media (max-width:480px){ .code{font-size:17px} .count{margin-left:0;width:100%} }
 /* Adicionar música (só para o dono) */
 .addbtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font:600 15px var(--body);background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
 .addbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -86,16 +102,15 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
 .msg{font-size:14px;font-weight:500}
 .msg.err{color:var(--accent)}
 .toast{margin-top:12px;background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:500}
-.new{font:700 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:1px 7px;margin-left:8px;vertical-align:2px}
+.new{font:700 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--tag2);background:var(--tag2-soft);border:1.5px solid var(--tag2);border-radius:999px;padding:1px 7px;margin-left:8px;vertical-align:2px}
 .rm{margin-left:10px;font:600 13px var(--body);background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
 .rmask{margin-left:10px;font-size:13px;color:var(--ink)}
 .rmask button{font:600 13px var(--body);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:7px;padding:2px 10px;margin-left:6px;cursor:pointer}
 .rmask button.yes{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (max-width:480px){ .fields{grid-template-columns:1fr} }
-.owner{background:none;border:0;padding:0;margin-left:8px;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer}
 </style>
 
-<div class="wrap">
+<div class="hero"><div class="wrap">
   <header>
     <h1>Catálogo do Videokê</h1>
     <p class="sub">Procure pelo nome da música, do cantor ou por um pedaço da letra. Depois é só digitar o <b>código</b> no videokê. São <b id="total">0</b> músicas.</p>
@@ -117,7 +132,7 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
       </div>
     </form>
     <form class="addform" id="loginform" hidden novalidate>
-      <h2>Área do dono</h2>
+      <h2>Entrar para adicionar músicas</h2>
       <div class="fields"><label class="full">Senha<input id="fpass" type="password" autocomplete="current-password"></label></div>
       <div class="actions">
         <button type="submit" class="save" id="lsave">Entrar</button>
@@ -126,7 +141,7 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
       </div>
     </form>
   </header>
-</div>
+</div></div>
 
 <div class="bar"><div class="wrap">
   <div class="search">
@@ -140,6 +155,7 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
     <button class="chip" type="button" data-sort="title" aria-pressed="false">Música</button>
     <button class="chip" type="button" data-sort="code" aria-pressed="false">Código</button>
     <button class="chip" type="button" data-sort="new" aria-pressed="false" id="newchip" hidden>Novas</button>
+    <button class="chip lock" type="button" id="lockbtn" aria-label="Entrar para adicionar músicas" title="Entrar para adicionar músicas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path id="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
     <span class="count" id="count" aria-live="polite"></span>
   </div>
   <div class="artist-filter" id="af" hidden>Só do cantor: <span><b id="afname"></b><button type="button" id="afclear" aria-label="Mostrar todos os cantores">×</button></span></div>
@@ -148,7 +164,7 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
 <div class="wrap">
   <ol id="list"><li class="loading">Carregando a lista de músicas…</li></ol>
   <button class="more" id="more" type="button" hidden>Mostrar mais</button>
-  <footer>Toque no nome do cantor para ver só as músicas dele. <button type="button" class="owner" id="ownerbtn">Área do dono</button><button type="button" class="owner" id="logout" hidden>Sair da área do dono</button></footer>
+  <footer>Toque no nome do cantor para ver só as músicas dele.</footer>
 </div>
 
 <script>
@@ -230,8 +246,8 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
   $('clear').addEventListener('click',()=>{$('q').value=''; apply(); $('q').focus();});
   $('afclear').addEventListener('click',()=>{artist=null; apply();});
   $('more').addEventListener('click',()=>render());
-  document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
-    sortBy=b.dataset.sort; document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); apply();
+  document.querySelectorAll('.chip[data-sort]').forEach(b=>b.addEventListener('click',()=>{
+    sortBy=b.dataset.sort; document.querySelectorAll('.chip[data-sort]').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); apply();
   }));
 
   function showToast(t){ $('toast').textContent=t; $('toast').hidden=false; }
@@ -246,16 +262,20 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
   function save(body,okMsg){
     return api(body).then(({ok,status,j})=>{
       if(ok){ DATA.extras=j.musicas||[]; askRm=null; build(); apply(); showToast(okMsg); return; }
-      if(status===401){ lockWrite(); throw 'A senha não confere. Entre de novo na Área do dono.'; }
+      if(status===401){ lockWrite(); throw 'A senha não confere. Toque no cadeado e entre de novo.'; }
       if(status===409) throw j.erro||'Esse código já está na lista.';
       throw 'Não deu para salvar agora. Verifique a internet e tente de novo.';
     });
   }
-  function unlock(){ canWrite=true; $('openadd').hidden=false; $('ownerbtn').hidden=true; $('logout').hidden=false; $('loginform').hidden=true; if(DATA.extras.length) apply(); }
-  function lockWrite(){ canWrite=false; senha=''; try{localStorage.removeItem(KEY)}catch(e){} $('openadd').hidden=true; $('addform').hidden=true; $('ownerbtn').hidden=false; $('logout').hidden=true; apply(); }
-  $('ownerbtn').addEventListener('click',()=>{ $('loginform').hidden=false; $('lmsg').textContent=''; window.scrollTo({top:0}); $('fpass').focus(); });
+  function lockIcon(){ const b=$('lockbtn'); b.classList.toggle('on',canWrite);
+    $('shackle').setAttribute('d',canWrite?'M8 11V8a4 4 0 0 1 7.5-2':'M8 11V8a4 4 0 0 1 8 0v3');
+    const l=canWrite?'Sair (trancar o cadeado)':'Entrar para adicionar músicas'; b.setAttribute('aria-label',l); b.title=l; }
+  function unlock(){ canWrite=true; $('openadd').hidden=false; $('loginform').hidden=true; lockIcon(); if(DATA.extras.length) apply(); }
+  function lockWrite(){ canWrite=false; senha=''; try{localStorage.removeItem(KEY)}catch(e){} $('openadd').hidden=true; $('addform').hidden=true; lockIcon(); apply(); }
+  $('lockbtn').addEventListener('click',()=>{
+    if(canWrite){ lockWrite(); showToast('Cadeado trancado. Para adicionar músicas, toque no cadeado de novo.'); return; }
+    const f=$('loginform'); f.hidden=!f.hidden; $('lmsg').textContent=''; if(!f.hidden){ window.scrollTo({top:0}); $('fpass').focus(); } });
   $('lcancel').addEventListener('click',()=>{ $('loginform').hidden=true; $('fpass').value=''; });
-  $('logout').addEventListener('click',()=>{ lockWrite(); showToast('Você saiu da área do dono.'); });
   $('loginform').addEventListener('submit',e=>{
     e.preventDefault(); const p=$('fpass').value; const m=$('lmsg');
     if(!p){ m.className='msg err'; m.textContent='Digite a senha.'; return; }

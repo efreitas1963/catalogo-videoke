@@ -7,7 +7,7 @@ Lista pesquisável das músicas do videokê (código, música, cantor e início 
 - `api/musicas-novas.js` – guarda as músicas que o dono adiciona pelo site (Vercel Blob)
 
 ## Adicionar músicas pelo site
-No rodapé do site, toque em **Área do dono**, digite a senha e use o botão **+ Adicionar música**.
+Toque no **cadeado** (ao lado dos botões de ordem), digite a senha e use o botão **+ Adicionar música**.
 A senha fica na variável de ambiente `ADMIN_SENHA` do projeto na Vercel.
 
 ## Precisa na Vercel
