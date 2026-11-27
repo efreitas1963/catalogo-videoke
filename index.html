@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Catálogo do Videokê</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+/* Layout: songbook do videokê — barra de busca fixa no topo, lista de uma coluna com o código grande à esquerda, como no catálogo impresso. */
+:root{
+  --bg:#f5f4fa; --surface:#ffffff; --ink:#1d1a2e; --muted:#5f5a78; --line:#e3e0ee;
+  --accent:#b3135c; --accent-soft:#fbe6ef; --code:#2b2370;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#14121f; --surface:#1d1a2c; --ink:#efedf7; --muted:#a6a1c0; --line:#2f2b45;
+  --accent:#ff6fa8; --accent-soft:#3a1f33; --code:#c9c2ff; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#14121f; --surface:#1d1a2c; --ink:#efedf7; --muted:#a6a1c0; --line:#2f2b45;
+  --accent:#ff6fa8; --accent-soft:#3a1f33; --code:#c9c2ff; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:28px 8px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,42px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);margin:8px 0 0;max-width:60ch}
+.sub b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px 10px;border-bottom:1px solid var(--line)}
+.search{position:relative}
+.search input{width:100%;font:500 17px var(--body);color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:14px 44px 14px 46px;outline:none}
+.search input:focus{border-color:var(--accent)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2}
+.clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);font-size:22px;width:36px;height:36px;border-radius:8px;cursor:pointer}
+.clear:hover,.clear:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.tools .lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.chip{font:600 13px var(--body);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.count{margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.artist-filter{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}
+.artist-filter span{background:var(--accent-soft);color:var(--accent);font-weight:600;padding:5px 6px 5px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:4px}
+.artist-filter button{border:0;background:transparent;color:inherit;font-size:16px;cursor:pointer;width:24px;height:24px;border-radius:50%}
+
+ol{list-style:none;margin:0;padding:0}
+li.song{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.code{font-family:var(--mono);font-weight:700;font-size:22px;color:var(--code);font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:4.2ch}
+.info{min-width:0}
+.title{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.artist{background:none;border:0;padding:0;font:inherit;color:var(--accent);font-weight:500;cursor:pointer;text-align:left}
+.artist:hover{text-decoration:underline}
+.artist:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.lyric{font-style:italic}
+mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px}
+.more{display:block;margin:20px auto 8px;font:600 15px var(--body);background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 22px;cursor:pointer}
+.more:hover{border-color:var(--accent)}
+.empty,.loading{padding:40px 0;color:var(--muted);text-align:center}
+footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
+@media (max-width:480px){ .code{font-size:19px} .count{margin-left:0;width:100%} }
+/* Adicionar música (só para o dono) */
+.addbtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font:600 15px var(--body);background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+.addbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.addform{margin-top:14px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
+.addform h2{font-family:var(--display);font-size:20px;margin:0}
+.fields{display:grid;grid-template-columns:8rem 1fr;gap:12px}
+.fields .full{grid-column:1/-1}
+.fields label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted);min-width:0}
+.fields input{font:500 16px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;width:100%;outline:none}
+.fields input:focus{border-color:var(--accent)}
+#fcode{font-family:var(--mono);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.save{font:600 15px var(--body);background:var(--accent);color:#fff;border:0;border-radius:9px;padding:10px 18px;cursor:pointer}
+.save:disabled{opacity:.6;cursor:wait}
+.cancel{font:600 15px var(--body);background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:9px;padding:9px 16px;cursor:pointer}
+.msg{font-size:14px;font-weight:500}
+.msg.err{color:var(--accent)}
+.toast{margin-top:12px;background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:500}
+.new{font:700 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:1px 7px;margin-left:8px;vertical-align:2px}
+.rm{margin-left:10px;font:600 13px var(--body);background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+.rmask{margin-left:10px;font-size:13px;color:var(--ink)}
+.rmask button{font:600 13px var(--body);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:7px;padding:2px 10px;margin-left:6px;cursor:pointer}
+.rmask button.yes{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:480px){ .fields{grid-template-columns:1fr} }
+.owner{background:none;border:0;padding:0;margin-left:8px;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Catálogo do Videokê</h1>
+    <p class="sub">Procure pelo nome da música, do cantor ou por um pedaço da letra. Depois é só digitar o <b>código</b> no videokê. São <b id="total">0</b> músicas.</p>
+    <div id="toast" class="toast" hidden></div>
+    <button type="button" class="addbtn" id="openadd" hidden>+ Adicionar música</button>
+    <form class="addform" id="addform" hidden novalidate>
+      <h2>Adicionar música nova</h2>
+      <div class="fields">
+        <label>Código<input id="fcode" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="17911"></label>
+        <label>Nome da música<input id="ftitle" autocomplete="off" placeholder="Ex.: Evidência"></label>
+        <label class="full">Cantor<input id="fartist" autocomplete="off" list="artists" placeholder="Ex.: Chitãozinho e Xororó"></label>
+        <label class="full">Início da letra (não é obrigatório)<input id="flyric" autocomplete="off" placeholder="Ex.: Quando eu digo que deixei de te amar"></label>
+      </div>
+      <datalist id="artists"></datalist>
+      <div class="actions">
+        <button type="submit" class="save" id="fsave">Salvar música</button>
+        <button type="button" class="cancel" id="fcancel">Cancelar</button>
+        <span class="msg" id="fmsg" role="status"></span>
+      </div>
+    </form>
+    <form class="addform" id="loginform" hidden novalidate>
+      <h2>Área do dono</h2>
+      <div class="fields"><label class="full">Senha<input id="fpass" type="password" autocomplete="current-password"></label></div>
+      <div class="actions">
+        <button type="submit" class="save" id="lsave">Entrar</button>
+        <button type="button" class="cancel" id="lcancel">Cancelar</button>
+        <span class="msg" id="lmsg" role="status"></span>
+      </div>
+    </form>
+  </header>
+</div>
+
+<div class="bar"><div class="wrap">
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Ex.: Roberto Carlos, Evidência, 03094…" autocomplete="off" aria-label="Buscar música">
+    <button class="clear" id="clear" type="button" aria-label="Limpar busca" hidden>×</button>
+  </div>
+  <div class="tools" role="group" aria-label="Ordenar">
+    <span class="lbl">Ordem</span>
+    <button class="chip" type="button" data-sort="artist" aria-pressed="true">Cantor</button>
+    <button class="chip" type="button" data-sort="title" aria-pressed="false">Música</button>
+    <button class="chip" type="button" data-sort="code" aria-pressed="false">Código</button>
+    <button class="chip" type="button" data-sort="new" aria-pressed="false" id="newchip" hidden>Novas</button>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+  <div class="artist-filter" id="af" hidden>Só do cantor: <span><b id="afname"></b><button type="button" id="afclear" aria-label="Mostrar todos os cantores">×</button></span></div>
+</div></div>
+
+<div class="wrap">
+  <ol id="list"><li class="loading">Carregando a lista de músicas…</li></ol>
+  <button class="more" id="more" type="button" hidden>Mostrar mais</button>
+  <footer>Toque no nome do cantor para ver só as músicas dele. <button type="button" class="owner" id="ownerbtn">Área do dono</button><button type="button" class="owner" id="logout" hidden>Sair da área do dono</button></footer>
+</div>
+
+<script>
+(function(){
+  const PAGE=150;
+  const $=id=>document.getElementById(id);
+  const DATA={base:[],extras:[]};  // musicas.json: [[codigo, musica, cantor, inicio da letra], ...]
+  const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const coll=new Intl.Collator('pt-BR',{sensitivity:'base',numeric:true});
+  let data=[], view=[], shown=0, sortBy='artist', artist=null, canWrite=false, senha='', lastTerms=[], askRm=null;
+
+  function build(){
+    data=DATA.base.map(([c,m,a,i])=>({c,m,a,i,x:false}))
+      .concat(DATA.extras.map(([c,m,a,i,d],n)=>({c,m,a,i,x:true,d,n})));
+    data.forEach(r=>r.k=norm(r.c+' '+r.m+' '+r.a+' '+r.i));
+    $('total').textContent=data.length.toLocaleString('pt-BR');
+    $('newchip').hidden=!DATA.extras.length;
+  }
+
+  function highlight(text,terms){
+    text=String(text);
+    if(!terms.length) return esc(text);
+    const n=norm(text); const marks=new Array(text.length).fill(false);
+    for(const t of terms){ let i=n.indexOf(t); while(i>-1){ for(let k=i;k<i+t.length;k++) marks[k]=true; i=n.indexOf(t,i+t.length);} }
+    let out='',open=false;
+    for(let i=0;i<text.length;i++){ if(marks[i]&&!open){out+='<mark>';open=true} if(!marks[i]&&open){out+='</mark>';open=false} out+=esc(text[i]); }
+    return out+(open?'</mark>':'');
+  }
+
+  function apply(){
+    const raw=$('q').value.trim();
+    $('clear').hidden=!raw;
+    const terms=norm(raw).split(/\s+/).filter(Boolean);
+    view=data.filter(r=>(!artist||r.a===artist)&&(sortBy!=='new'||r.x)&&terms.every(t=>r.k.includes(t)));
+    const key={artist:(x,y)=>coll.compare(x.a,y.a)||coll.compare(x.m,y.m),title:(x,y)=>coll.compare(x.m,y.m)||coll.compare(x.a,y.a),code:(x,y)=>x.c.localeCompare(y.c),new:(x,y)=>y.n-x.n}[sortBy];
+    view.sort(key);
+    shown=0; lastTerms=terms; $('list').innerHTML='';
+    $('count').textContent=view.length.toLocaleString('pt-BR')+(view.length===1?' música':' músicas');
+    $('af').hidden=!artist; if(artist) $('afname').textContent=artist;
+    if(!view.length){ $('list').innerHTML='<li class="empty">Nenhuma música encontrada. Tente escrever só uma parte do nome.</li>'; $('more').hidden=true; return; }
+    render();
+  }
+  function rowHtml(r){
+    let extra='';
+    if(r.x){ extra+='<span class="new">nova</span>';
+      if(canWrite) extra+= askRm===r.n ? '<span class="rmask">Tirar da lista?<button type="button" class="yes" data-yes="'+r.n+'">Sim, tirar</button><button type="button" data-no="1">Não</button></span>' : '<button type="button" class="rm" data-rm="'+r.n+'">Tirar da lista</button>';
+    }
+    return '<span class="code">'+highlight(r.c,lastTerms)+'</span><div class="info"><div class="title">'+highlight(r.m,lastTerms)+extra+'</div><div class="meta"><button type="button" class="artist">'+highlight(r.a,lastTerms)+'</button>'+(r.i?' · <span class="lyric">'+highlight(r.i,lastTerms)+'</span>':'')+'</div></div>';
+  }
+  function render(){
+    const frag=document.createDocumentFragment();
+    const end=Math.min(shown+PAGE,view.length);
+    for(let i=shown;i<end;i++){
+      const r=view[i]; const li=document.createElement('li'); li.className='song'; li._r=r;
+      li.innerHTML=rowHtml(r);
+      frag.appendChild(li);
+    }
+    $('list').appendChild(frag); shown=end;
+    const rest=view.length-shown;
+    $('more').hidden=rest<=0;
+    $('more').textContent='Mostrar mais ('+rest.toLocaleString('pt-BR')+' restantes)';
+  }
+  function rerow(li){ li.innerHTML=rowHtml(li._r); }
+
+  $('list').addEventListener('click',e=>{
+    const li=e.target.closest('li.song'); if(!li) return;
+    if(e.target.closest('.artist')){ artist=li._r.a; $('q').value=''; apply(); window.scrollTo({top:0}); return; }
+    if(e.target.dataset.rm){ askRm=+e.target.dataset.rm; rerow(li); return; }
+    if(e.target.dataset.no){ askRm=null; rerow(li); return; }
+    if(e.target.dataset.yes){
+      const n=+e.target.dataset.yes; const song=DATA.extras[n];
+      e.target.disabled=true; e.target.textContent='Salvando…';
+      save({acao:'remover',codigo:song[0]},'Música "'+song[1]+'" tirada da lista.').catch(msg=>{ askRm=null; rerow(li); showToast(msg); });
+    }
+  });
+
+  let tmr; $('q').addEventListener('input',()=>{clearTimeout(tmr); tmr=setTimeout(apply,120);});
+  $('clear').addEventListener('click',()=>{$('q').value=''; apply(); $('q').focus();});
+  $('afclear').addEventListener('click',()=>{artist=null; apply();});
+  $('more').addEventListener('click',()=>render());
+  document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+    sortBy=b.dataset.sort; document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); apply();
+  }));
+
+  function showToast(t){ $('toast').textContent=t; $('toast').hidden=false; }
+
+  // ---- salvar: manda para o servidor (só funciona com a senha do dono) ----
+  const KEY='vk-senha';
+  function api(body){
+    return fetch('/api/musicas-novas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({senha},body))})
+      .then(r=>r.json().catch(()=>({})).then(j=>({ok:r.ok,status:r.status,j})))
+      .catch(()=>({ok:false,status:0,j:{}}));
+  }
+  function save(body,okMsg){
+    return api(body).then(({ok,status,j})=>{
+      if(ok){ DATA.extras=j.musicas||[]; askRm=null; build(); apply(); showToast(okMsg); return; }
+      if(status===401){ lockWrite(); throw 'A senha não confere. Entre de novo na Área do dono.'; }
+      if(status===409) throw j.erro||'Esse código já está na lista.';
+      throw 'Não deu para salvar agora. Verifique a internet e tente de novo.';
+    });
+  }
+  function unlock(){ canWrite=true; $('openadd').hidden=false; $('ownerbtn').hidden=true; $('logout').hidden=false; $('loginform').hidden=true; if(DATA.extras.length) apply(); }
+  function lockWrite(){ canWrite=false; senha=''; try{localStorage.removeItem(KEY)}catch(e){} $('openadd').hidden=true; $('addform').hidden=true; $('ownerbtn').hidden=false; $('logout').hidden=true; apply(); }
+  $('ownerbtn').addEventListener('click',()=>{ $('loginform').hidden=false; $('lmsg').textContent=''; window.scrollTo({top:0}); $('fpass').focus(); });
+  $('lcancel').addEventListener('click',()=>{ $('loginform').hidden=true; $('fpass').value=''; });
+  $('logout').addEventListener('click',()=>{ lockWrite(); showToast('Você saiu da área do dono.'); });
+  $('loginform').addEventListener('submit',e=>{
+    e.preventDefault(); const p=$('fpass').value; const m=$('lmsg');
+    if(!p){ m.className='msg err'; m.textContent='Digite a senha.'; return; }
+    m.className='msg'; m.textContent='Conferindo…'; $('lsave').disabled=true;
+    senha=p;
+    api({acao:'entrar'}).then(({ok,status})=>{
+      $('lsave').disabled=false;
+      if(ok){ try{localStorage.setItem(KEY,p)}catch(e){} $('fpass').value=''; unlock(); showToast('Pronto! Agora você pode adicionar músicas.'); }
+      else { senha=''; m.className='msg err'; m.textContent= status===401?'Senha errada. Tente de novo.':'Não deu para conferir agora. Verifique a internet.'; }
+    });
+  });
+
+  const form=$('addform');
+  $('openadd').addEventListener('click',()=>{ form.hidden=false; $('openadd').hidden=true; $('fmsg').textContent=''; $('fcode').focus();
+    const dl=$('artists'); if(!dl.children.length){ const s=[...new Set(data.map(r=>r.a))].sort(coll.compare); dl.innerHTML=s.map(a=>'<option value="'+esc(a)+'">').join(''); } });
+  $('fcancel').addEventListener('click',()=>{ form.reset(); form.hidden=true; $('openadd').hidden=false; });
+  $('fcode').addEventListener('input',e=>{ e.target.value=e.target.value.replace(/\D/g,''); });
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const m=$('fmsg'); m.className='msg err';
+    let c=$('fcode').value.trim(); const t=$('ftitle').value.trim(), a=$('fartist').value.trim(), i=$('flyric').value.trim();
+    if(!/^\d{4,6}$/.test(c)){ m.textContent='Digite o código da música (só números, por exemplo 17911).'; $('fcode').focus(); return; }
+    if(c.length===4) c='0'+c;
+    if(!t){ m.textContent='Digite o nome da música.'; $('ftitle').focus(); return; }
+    if(!a){ m.textContent='Digite o nome do cantor.'; $('fartist').focus(); return; }
+    const dup=data.find(r=>r.c===c);
+    if(dup){ m.textContent='O código '+c+' já está na lista: '+dup.m+' ('+dup.a+').'; $('fcode').focus(); return; }
+    $('fsave').disabled=true; m.className='msg'; m.textContent='Salvando…';
+    save({acao:'adicionar',musica:[c,t.toUpperCase(),a,i]},'Música '+c+' – '+t.toUpperCase()+' adicionada. Ela já aparece para todo mundo.')
+      .then(()=>{ $('fsave').disabled=false; m.textContent=''; form.reset(); form.hidden=true; $('openadd').hidden=false; window.scrollTo({top:0}); })
+      .catch(msg=>{ $('fsave').disabled=false; m.className='msg err'; m.textContent=msg; });
+  });
+
+  const novas=fetch('/api/musicas-novas',{cache:'no-store'}).then(r=>r.ok?r.json():{musicas:[]}).then(j=>j.musicas||[]).catch(()=>[]);
+  fetch('musicas.json').then(r=>{ if(!r.ok) throw 0; return r.json(); })
+    .then(rows=>novas.then(ex=>{ DATA.base=rows; DATA.extras=ex; build(); apply(); }))
+    .catch(()=>{ $('list').innerHTML='<li class="empty">Não foi possível carregar a lista. Recarregue a página.</li>'; });
+  try{ const p=localStorage.getItem(KEY); if(p){ senha=p; unlock(); } }catch(e){}
+})();
+</script>
+
+</body>
+</html>
