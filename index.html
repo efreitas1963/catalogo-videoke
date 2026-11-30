@@ -158,9 +158,9 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
   </div>
   <div class="tools" role="group" aria-label="Ordenar">
     <span class="lbl">Ordem</span>
-    <button class="chip" type="button" data-sort="artist" aria-pressed="true">Cantor</button>
+    <button class="chip" type="button" data-sort="code" aria-pressed="true">Código</button>
     <button class="chip" type="button" data-sort="title" aria-pressed="false">Música</button>
-    <button class="chip" type="button" data-sort="code" aria-pressed="false">Código</button>
+    <button class="chip" type="button" data-sort="artist" aria-pressed="false">Cantor</button>
     <button class="chip" type="button" data-sort="new" aria-pressed="false" id="newchip" hidden>Novas</button>
     <button class="chip lock" type="button" id="lockbtn" aria-label="Entrar para adicionar músicas" title="Entrar para adicionar músicas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path id="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
     <span class="count" id="count" aria-live="polite"></span>
@@ -182,7 +182,7 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
   const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const coll=new Intl.Collator('pt-BR',{sensitivity:'base',numeric:true});
-  let data=[], view=[], shown=0, sortBy='artist', artist=null, canWrite=false, senha='', lastTerms=[], askRm=null;
+  let data=[], view=[], shown=0, sortBy='code', artist=null, canWrite=false, senha='', lastTerms=[], askRm=null;
 
   function build(){
     data=DATA.base.map(([c,m,a,i])=>({c,m,a,i,x:false}))
